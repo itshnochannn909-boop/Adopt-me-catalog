@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#28251f">
+  <title>ADOPT ME | Item Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span>ADOPT ME</span><small>YOUR LITTLE ITEM COLLECTION ♡</small></a>
+    <div class="top-actions">
+      <button id="langToggle" class="text-button" type="button">العربية</button>
+      <a class="admin-link" href="#admin" id="adminOpen">Admin</a>
+    </div>
+  </header>
+
+  <main id="shopView" class="shell">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">A LITTLE SOMETHING FOR EVERYONE</p>
+      <h1 data-i18n="heading">Find your favourite item.</h1>
+      <p class="subheading" data-i18n="subheading">Browse the collection, choose your favourites, then send us a screenshot to order.</p>
+    </section>
+
+    <section class="catalog-tools" aria-label="Catalog tools">
+      <label class="searchbox">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="Search items...">
+      </label>
+      <div id="categoryList" class="categories"></div>
+      <div class="result-line"><span id="resultCount">0 items</span><span data-i18n="currencyNote">Prices in SAR</span></div>
+    </section>
+
+    <section id="productGrid" class="product-grid" aria-live="polite">
+      <div class="empty-state"><div class="empty-icon">♡</div><h2 data-i18n="loading">Loading the collection...</h2></div>
+    </section>
+
+    <footer class="shop-footer">
+      <p data-i18n="orderHint">Found something you love? Screenshot the item and send it to us.</p>
+      <strong>ADOPT ME <span>♡</span></strong>
+    </footer>
+  </main>
+
+  <main id="adminView" class="shell admin-shell" hidden>
+    <div class="admin-heading">
+      <div><p class="eyebrow">ADOPT ME / PRIVATE AREA</p><h1 data-i18n="adminTitle">Your collection manager</h1></div>
+      <button id="backToShop" class="outline-button" type="button" data-i18n="backShop">Back to shop</button>
+    </div>
+
+    <section id="loginPanel" class="panel login-panel">
+      <h2 data-i18n="loginTitle">Admin sign in</h2>
+      <p class="muted" data-i18n="loginHelp">Sign in with the admin email you register in Supabase.</p>
+      <form id="loginForm" class="stack">
+        <label><span data-i18n="email">Email</span><input id="email" type="email" autocomplete="username" required></label>
+        <label><span data-i18n="password">Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit" data-i18n="signIn">Sign in</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="managerPanel" hidden>
+      <div class="manager-top">
+        <div><h2 data-i18n="manageTitle">Manage items</h2><p class="muted" data-i18n="manageHelp">Add a product, upload its photo, or edit an existing item.</p></div>
+        <button id="signOut" class="outline-button" type="button" data-i18n="signOut">Sign out</button>
+      </div>
+      <div class="manager-layout">
+        <form id="productForm" class="panel stack">
+          <h3 id="formHeading" data-i18n="addItem">Add a new item</h3>
+          <input id="productId" type="hidden">
+          <label><span data-i18n="nameEn">Item name (English)</span><input id="nameEn" maxlength="90" required></label>
+          <label><span data-i18n="nameAr">Item name (Arabic)</span><input id="nameAr" maxlength="90"></label>
+          <div class="two-fields">
+            <label><span data-i18n="price">Price (SAR)</span><input id="price" type="number" min="0" step="0.01" required></label>
+            <label><span data-i18n="category">Category</span><input id="category" maxlength="40" placeholder="Pets"></label>
+          </div>
+          <label><span data-i18n="photo">Product photo</span><input id="photo" type="file" accept="image/*" capture="environment"></label>
+          <div id="photoPreview" class="photo-preview"><span data-i18n="photoHint">Choose a photo from your phone.</span></div>
+          <label class="check-row"><input id="available" type="checkbox" checked><span data-i18n="available">Available to order</span></label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit" data-i18n="saveItem">Save item</button>
+            <button id="cancelEdit" class="outline-button" type="button" data-i18n="cancel" hidden>Cancel</button>
+          </div>
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
+        <section class="panel item-manager">
+          <div class="manager-list-heading"><h3 data-i18n="yourItems">Your items</h3><span id="adminCount" class="count-pill">0</span></div>
+          <div id="adminItems" class="admin-items"><p class="muted" data-i18n="noItems">No items yet. Add your first one!</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
