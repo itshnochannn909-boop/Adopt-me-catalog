@@ -1,5 +1,5 @@
 // Add your Supabase project URL and anon key after completing SETUP.md.
-const SUPABASE_URL = "https://fmrkysognmgohfwvdaru.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://fmrkysognmgohfwvdaru.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_mvB0o6RV31t9UVx3BfkAbg_6sSpRdZT";
 const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
 const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
