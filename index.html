@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -76,9 +77,19 @@
           <label><span data-i18n="nameAr">Item name (Arabic)</span><input id="nameAr" maxlength="90"></label>
           <div class="two-fields">
             <label><span data-i18n="price">Price (SAR)</span><input id="price" type="number" min="0" step="0.01" required></label>
-            <label><span data-i18n="category">Category</span><input id="category" maxlength="40" placeholder="Pets"></label>
+            <label>
+              <span data-i18n="category">Category</span>
+              <select id="category" required>
+                <option value="" selected disabled>Choose a category</option>
+                <option value="Pets">Pets</option>
+                <option value="Eggs">Eggs</option>
+                <option value="Toys">Toys</option>
+                <option value="Pet Wear">Pet Wear</option>
+                <option value="Vehicles">Vehicles</option>
+              </select>
+            </label>
           </div>
-          <label><span data-i18n="photo">Product photo</span><input id="photo" type="file" accept="image/*" capture="environment"></label>
+          <label><span data-i18n="photo">Product photo</span><input id="photo" type="file" accept="image/*"></label>
           <div id="photoPreview" class="photo-preview"><span data-i18n="photoHint">Choose a photo from your phone.</span></div>
           <label class="check-row"><input id="available" type="checkbox" checked><span data-i18n="available">Available to order</span></label>
           <div class="form-actions">
